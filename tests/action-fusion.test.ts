@@ -213,8 +213,11 @@ describe("action fusion then_run", () => {
 			expect(succeeded.call).toContain("Money saved · 1 model round-trip avoided");
 			expect(succeeded.rendered).toContain("Money saved · 1 model round-trip avoided");
 			const failed = render(true);
-			expect(failed.call).not.toContain("SoL-Pi");
-			expect(failed.rendered).not.toContain("SoL-Pi");
+			// A normal path or its OSC 8 hyperlink may contain the repository name.
+			expect(failed.call).not.toContain("⚡ SoL-Pi · Action Fusion");
+			expect(failed.call).not.toContain("Money saved · 1 model round-trip avoided");
+			expect(failed.rendered).not.toContain("⚡ SoL-Pi · Action Fusion");
+			expect(failed.rendered).not.toContain("Money saved · 1 model round-trip avoided");
 		}
 	});
 
