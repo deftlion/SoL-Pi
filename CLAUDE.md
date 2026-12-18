@@ -19,3 +19,7 @@ Use pnpm, never npm, for every command here, including the ones in the imported 
 
 - `origin` is `deftlion/SoL-Pi` and `upstream` is `NVlabs/SoL-Pi`. Both are GitHub, so use `gh`, not `glab`.
 - `.github/workflows/ci.yml` runs `pnpm run typecheck` and `pnpm test` (v1). `v2-tests.yml` runs the `v2/` suites. `PNPM_VERSION` in `ci.yml` pins pnpm via corepack, so keep it equal to `pnpm --version`. Pin actions by SHA, as `ci.yml` and `star-history.yml` do.
+
+## Conventions
+
+- Personal setup (gh account, machine paths) goes in `CLAUDE.local.md` (git-excluded), never in this file.
