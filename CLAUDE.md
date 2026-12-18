@@ -12,3 +12,10 @@ Use pnpm, never npm, for every command here, including the ones in the imported 
 
 - `pnpm test` runs `vitest run`, which covers only `tests/**` (SoL-Pi v1). The `v2/` packages have their own suites (`node --test`, python3).
 - Machine-readable results: `pnpm test --reporter=json --outputFile=<path>`. It exits non-zero on any failure.
+- Never assert that output lacks `SoL-Pi`. The checkout path (an OSC 8 hyperlink) contains it, so assert on the banner text instead.
+- `tests/package.test.ts` calls `npm pack --dry-run --json` on purpose, the only npm use despite the pnpm rule. npm 11 prints an array and npm 12 an object keyed by package name, so parse both.
+
+## Git and CI
+
+- `origin` is `deftlion/SoL-Pi` and `upstream` is `NVlabs/SoL-Pi`. Both are GitHub, so use `gh`, not `glab`. Pushing to `origin` needs the `deftlion` account active (`gh auth switch --user deftlion`).
+- `.github/workflows/ci.yml` runs `pnpm run typecheck` and `pnpm test` (v1). `v2-tests.yml` runs the `v2/` suites. `PNPM_VERSION` in `ci.yml` pins pnpm via corepack, so keep it equal to `pnpm --version`. Pin actions by SHA, as `ci.yml` and `star-history.yml` do.
