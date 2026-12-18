@@ -21,7 +21,7 @@
 	"scripts": {
 		"test": "vitest run",
 		"typecheck": "tsc --noEmit",
-		"check": "npm run typecheck && npm test && npm pack --dry-run",
+		"check": "pnpm run typecheck && pnpm test && pnpm pack --dry-run",
 		"check:pi": "node scripts/check-pi-compat.mjs"
 	},
 	"keywords": [
